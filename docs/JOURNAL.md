@@ -20,3 +20,11 @@ Append-only.
 - Plateforme : fiche `plugin-ottho-marketing` créée en brouillon (étagère Mastery, Claude et Codex) ; leçons « Récupérer le plugin », « Le pipeline », « Automatiser la diffusion », « Ton ton dans un skill » corrigées sur place. Exercices simulateur non modifiables par le MCP (ancienne adresse dans leur scénario).
 - Galaxy : modules Buffer de `community-manager` corrigés, fiche de la formation Mastery mise à jour, livraison `59ea1d52`.
 - Reste : reconnexion Buffer puis test des brouillons, publication de la fiche, suppression de la campagne Brevo 35, scénario des exercices, décision sur le nom du plugin.
+
+## 2026-12-16 : renommage en `ottho-marketing` (2.0.1)
+
+- Décision de Jeff (« Oui ») : plugin renommé `ottho-marketing` pour ne plus entrer en conflit avec le plugin « marketing » d'Anthropic (ADR 0004, E009 résolu).
+- Dossier `plugins/ottho-marketing/`, manifestes, 13 skills, README et recette mis à jour ; fins de ligne Windows corrigées (E010). Recette 325/325, `claude plugin validate` vert ×2.
+- Preuves : essais 13 et 14 (Claude Code dans l'environnement réel de Jeff, installation GitHub Claude et Codex).
+- Plateforme : fiche marketplace (installation, résumé, prérequis) et leçons « Récupérer le plugin », « Le pipeline », « Automatiser la diffusion », « Ton ton dans un skill » mises au nouveau nom. Les trois exercices du module (deux simulateurs, projet final) ne sont pas modifiables par le MCP.
+- Galaxy : fiche de la formation mise à jour, livraison `6c41ba4e`.
