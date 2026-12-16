@@ -28,3 +28,10 @@ Append-only.
 - Preuves : essais 13 et 14 (Claude Code dans l'environnement réel de Jeff, installation GitHub Claude et Codex).
 - Plateforme : fiche marketplace (installation, résumé, prérequis) et leçons « Récupérer le plugin », « Le pipeline », « Automatiser la diffusion », « Ton ton dans un skill » mises au nouveau nom. Les trois exercices du module (deux simulateurs, projet final) ne sont pas modifiables par le MCP.
 - Galaxy : fiche de la formation mise à jour, livraison `6c41ba4e`.
+
+## 2026-12-16 : publication de la fiche marketplace
+
+- Essai Buffer (essai 15) : brouillon LinkedIn texte seul créé et vérifié (`draft`, 21/12 9 h, jamais envoyé). Post Instagram avec image non testé : la connexion Buffer de Jeff n'a pas le droit `assets` (E006).
+- Décision de Jeff (« Non c'est bon publie ! ») : publication sur ce seul test.
+- Fiche `plugin-ottho-marketing` publiée, vérifiée côté élève : étagère « Formation IA Mastery », installation `ottho-marketing@ottho-marketing`.
+- Reste : test Instagram avec image après reconnexion Buffer, suppression du brouillon LinkedIn de test et de la campagne Brevo 35, exercices du module à corriger dans l'admin.
