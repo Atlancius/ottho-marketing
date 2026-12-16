@@ -21,3 +21,10 @@
 
 - **Cause** : refusé par le garde-fou de sécurité de Jeff.
 - **À la place** : un nouveau dossier temporaire à chaque essai, ou `trash`.
+
+## Réécrire un fichier par Python sous Windows sans fixer les fins de ligne
+
+- **Cause** : Python traduit `\n` en `\r\n` à l'écriture en mode texte.
+- **Signe d'alerte** : Git annonce « CRLF will be replaced by LF », les regex `\n` échouent.
+- **À la place** : `write_bytes`, ou `open(chemin, "w", newline="\n")`.
+

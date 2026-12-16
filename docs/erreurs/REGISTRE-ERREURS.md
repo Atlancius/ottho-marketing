@@ -59,9 +59,20 @@ Append-only. Symptôme, cause, correctif, preuve, prévention.
 - **Correctif** : `images.md` impose de télécharger le fichier aussitôt dans le terminal puis de l'envoyer à Buffer comme fichier local.
 - **Prévention** : ne jamais passer une adresse signée à un service qui télécharge plus tard.
 
-## E009 : conflit de nom avec le plugin « marketing » d'Anthropic (2026-12-16, ouvert)
+## E009 : conflit de nom avec le plugin « marketing » d'Anthropic (2026-12-16, résolu)
 
 - **Symptôme** : avec le plugin Cowork « marketing » d'Anthropic actif (synchronisé depuis claude.ai), les skills d'Ottho Marketing n'apparaissent pas dans Claude Code.
 - **Cause** : deux plugins portent le nom `marketing` ; un seul est retenu.
 - **Contournement** : désactiver le plugin Anthropic « marketing » dans Claude.
 - **Décision à prendre (Jeff)** : renommer le plugin (par exemple `ottho-marketing`, commandes `/ottho-marketing:<skill>`) ou garder `marketing` et documenter le contournement.
+- **Correctif** : plugin renommé `ottho-marketing` (ADR 0004, décision de Jeff).
+- **Preuve** : essai 13 (Claude Code sans interface dans l'environnement de Jeff, plugin Anthropic actif).
+
+## E010 : fins de ligne Windows écrites par Python (2026-12-16)
+
+- **Symptôme** : après un remplacement par script, la recette refuse le frontmatter des 13 skills.
+- **Cause** : `Path.write_text` et `open(..., 'w')` écrivent `\r\n` sous Windows.
+- **Correctif** : fichiers remis en LF (octets), recette tolérante (`\r?\n`).
+- **Preuve** : 325 contrôles réussis, 0 en échec.
+- **Prévention** : sous Windows, écrire en octets ou passer `newline="\n"`.
+

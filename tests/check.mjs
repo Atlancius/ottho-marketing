@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const plugin = join(root, "plugins", "marketing");
+const plugin = join(root, "plugins", "ottho-marketing");
 const expected = ["start", "positionnement", "panel", "panel-audit", "voix", "calendrier", "blog", "programmer", "buffer", "diffuser", "routine", "email", "bilan"];
 const AFFILIATE = "https://treg.to/?ref=jeanfrancois-tcznw";
 let failures = 0;
@@ -23,14 +23,14 @@ function walk(dir) {
 const json = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
 const mClaude = json(".claude-plugin/marketplace.json");
 const mCodex = json(".agents/plugins/marketplace.json");
-const pClaude = json("plugins/marketing/.claude-plugin/plugin.json");
-const pCodex = json("plugins/marketing/.codex-plugin/plugin.json");
+const pClaude = json("plugins/ottho-marketing/.claude-plugin/plugin.json");
+const pCodex = json("plugins/ottho-marketing/.codex-plugin/plugin.json");
 const version = pClaude.version;
-ok(version === "2.0.0", "version 2.0.0");
+ok(version === "2.0.1", "version 2.0.1");
 ok(pCodex.version === version && mClaude.metadata.version === version && mClaude.plugins[0].version === version, "versions alignées");
 ok(mClaude.name === "ottho-marketing" && mCodex.name === "ottho-marketing", "nom de marketplace ottho-marketing");
-ok(pClaude.name === "marketing" && pCodex.name === "marketing", "nom de plugin marketing");
-ok(mCodex.plugins[0].source.path === "./plugins/marketing" && mClaude.plugins[0].source === "./plugins/marketing", "sources des marketplaces");
+ok(pClaude.name === "ottho-marketing" && pCodex.name === "ottho-marketing", "nom de plugin ottho-marketing (évite le plugin marketing d'Anthropic)");
+ok(mCodex.plugins[0].source.path === "./plugins/ottho-marketing" && mClaude.plugins[0].source === "./plugins/ottho-marketing" && mClaude.plugins[0].name === "ottho-marketing" && mCodex.plugins[0].name === "ottho-marketing", "sources des marketplaces");
 ok(pCodex.skills === "./skills/", "Codex pointe vers skills/");
 
 // 2. Skills : présence, frontmatter, nom = dossier
@@ -42,7 +42,7 @@ for (const s of found) {
   ok(existsSync(file), `${s} a un SKILL.md`);
   if (!existsSync(file)) continue;
   const text = readFileSync(file, "utf8");
-  const fm = text.match(/^---\n([\s\S]*?)\n---\n/);
+  const fm = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
   ok(!!fm, `${s} : frontmatter`);
   if (!fm) continue;
   const name = fm[1].match(/^name:\s*(.+)$/m)?.[1].trim();

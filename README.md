@@ -8,27 +8,29 @@ Treize skills qui montent ta machine marketing de A à Z : positionnement, panel
 
 ## Installation
 
+Le plugin s'appelle `ottho-marketing` (et non `marketing`) pour ne pas entrer en conflit avec le plugin « marketing » d'Anthropic.
+
 ### Claude Code
 
 ```bash
 claude plugin marketplace add Atlancius/ottho-marketing
-claude plugin install marketing@ottho-marketing
+claude plugin install ottho-marketing@ottho-marketing
 ```
 
-Puis, dans Claude Code : `/marketing:start`.
+Puis, dans Claude Code : `/ottho-marketing:start`.
 
 ### Codex
 
 ```bash
 codex plugin marketplace add Atlancius/ottho-marketing
-codex plugin add marketing@ottho-marketing
+codex plugin add ottho-marketing@ottho-marketing
 ```
 
 Puis, dans Codex : `$start` (ou « lance ma machine marketing »).
 
 ### Tu avais l'ancienne version (1.1.0, dépôt ottho-nocode)
 
-Retire-la d'abord, sinon les deux sources portent le même nom :
+Retire-la d'abord : l'ancienne source porte le même nom de marketplace.
 
 ```bash
 claude plugin uninstall marketing@ottho-marketing
@@ -37,32 +39,28 @@ claude plugin marketplace remove ottho-marketing
 
 Puis installe comme ci-dessus. Tes fichiers (`blog.json`, `buffer.json`, ton panel) restent valables.
 
-### Les skills n'apparaissent pas dans Claude
-
-Si le plugin « marketing » d'Anthropic (catalogue Cowork) est actif chez toi, il porte le même nom et masque celui-ci. Désactive-le dans Claude (Personnaliser, Plugins), puis relance Claude Code.
-
 ### Mettre à jour
 
-- Claude Code : `claude plugin marketplace update ottho-marketing` puis `claude plugin update marketing@ottho-marketing`.
+- Claude Code : `claude plugin marketplace update ottho-marketing` puis `claude plugin update ottho-marketing@ottho-marketing`.
 - Codex : `codex plugin marketplace upgrade ottho-marketing`.
 
 ## Les skills, dans l'ordre du parcours
 
 | Claude Code | Codex | Ce que ça fait |
 |---|---|---|
-| `/marketing:start` | `$start` | Lance ou reprend le parcours, pose les choix de départ, retient où tu en es |
-| `/marketing:positionnement` | `$positionnement` | Ta phrase « Je suis X pour Y qui veulent Z, sans W », testée et notée |
-| `/marketing:panel` | `$panel` | Construit **ton** panel de 3 clients types, dans un skill à toi |
-| `/marketing:panel-audit` | `$panel-audit` | Le panel note un contenu : réaction, note sur 10, verdict, score pondéré |
-| `/marketing:voix` | `$voix` | Ton skill `ma-voix`, avec exemples validés et refusés |
-| `/marketing:calendrier` | `$calendrier` | 4 semaines de contenu, 3 canaux au plus, 70/20/10 |
-| `/marketing:blog` | `$blog` | Branche ton blog (Ghost, WordPress, headless, Notion, fichiers) |
-| `/marketing:programmer` | `$programmer` | Un article par semaine, en brouillon, tout seul |
-| `/marketing:buffer` | `$buffer` | Branche Buffer, vérifie réseaux et places en file |
-| `/marketing:diffuser` | `$diffuser` | Un article devient 3 à 5 posts avec leurs images, en brouillon |
-| `/marketing:email` | `$email` | Newsletter, bienvenue, cas client ou offre, en brouillon dans Brevo |
-| `/marketing:routine` | `$routine` | La diffusion de chaque semaine, sans toi, en brouillon |
-| `/marketing:bilan` | `$bilan` | Ce qui marche, ce qu'on change, et le calendrier ajusté |
+| `/ottho-marketing:start` | `$start` | Lance ou reprend le parcours, pose les choix de départ, retient où tu en es |
+| `/ottho-marketing:positionnement` | `$positionnement` | Ta phrase « Je suis X pour Y qui veulent Z, sans W », testée et notée |
+| `/ottho-marketing:panel` | `$panel` | Construit **ton** panel de 3 clients types, dans un skill à toi |
+| `/ottho-marketing:panel-audit` | `$panel-audit` | Le panel note un contenu : réaction, note sur 10, verdict, score pondéré |
+| `/ottho-marketing:voix` | `$voix` | Ton skill `ma-voix`, avec exemples validés et refusés |
+| `/ottho-marketing:calendrier` | `$calendrier` | 4 semaines de contenu, 3 canaux au plus, 70/20/10 |
+| `/ottho-marketing:blog` | `$blog` | Branche ton blog (Ghost, WordPress, headless, Notion, fichiers) |
+| `/ottho-marketing:programmer` | `$programmer` | Un article par semaine, en brouillon, tout seul |
+| `/ottho-marketing:buffer` | `$buffer` | Branche Buffer, vérifie réseaux et places en file |
+| `/ottho-marketing:diffuser` | `$diffuser` | Un article devient 3 à 5 posts avec leurs images, en brouillon |
+| `/ottho-marketing:email` | `$email` | Newsletter, bienvenue, cas client ou offre, en brouillon dans Brevo |
+| `/ottho-marketing:routine` | `$routine` | La diffusion de chaque semaine, sans toi, en brouillon |
+| `/ottho-marketing:bilan` | `$bilan` | Ce qui marche, ce qu'on change, et le calendrier ajusté |
 
 ## Ce qu'il te faut
 
@@ -75,7 +73,7 @@ Si le plugin « marketing » d'Anthropic (catalogue Cowork) est actif chez toi, 
 | [Treg](https://treg.to/?ref=jeanfrancois-tcznw) | images, veille, statistiques de tes posts | non, recommandé pour le bilan |
 | Un générateur d'images | images des posts | non : tu choisis (image de l'article, Treg, fal, Higgsfield, Magnific, Flora, ChatGPT, ou aucune) |
 
-Les commandes pour brancher chaque service, sur Claude Code et sur Codex, sont dans [`plugins/marketing/references/connexions.md`](plugins/marketing/references/connexions.md).
+Les commandes pour brancher chaque service, sur Claude Code et sur Codex, sont dans [`plugins/ottho-marketing/references/connexions.md`](plugins/ottho-marketing/references/connexions.md).
 
 ## Les fichiers écrits dans ton projet
 
@@ -91,8 +89,8 @@ Aucun de ces fichiers ne contient de clé : ils disent **où** vivent tes accès
 
 ## Autre agent (Hermes, OpenClaw, Cursor…)
 
-Les skills suivent le format ouvert Agent Skills. Pour un agent qui lit ce format, copie le dossier `plugins/marketing` en entier (les skills lisent `../../references/`) dans son dossier de skills, et branche-lui les mêmes serveurs MCP. Cette voie n'est pas testée par Ottho Academy : Claude Code et Codex le sont.
+Les skills suivent le format ouvert Agent Skills. Pour un agent qui lit ce format, copie le dossier `plugins/ottho-marketing` en entier (les skills lisent `../../references/`) dans son dossier de skills, et branche-lui les mêmes serveurs MCP. Cette voie n'est pas testée par Ottho Academy : Claude Code et Codex le sont.
 
 ## Licence
 
-MIT, voir [`LICENSE`](LICENSE). Version 2.0.0, qui reprend et corrige la version 1.1.0 publiée sur `ottho-nocode/ottho-marketing` (MIT, Ottho).
+MIT, voir [`LICENSE`](LICENSE). Version 2.0.1, qui reprend et corrige la version 1.1.0 publiée sur `ottho-nocode/ottho-marketing` (MIT, Ottho).

@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "marketing",
+      "name": "ottho-marketing",
       "source": {
         "source": "local",
-        "path": "./plugins/marketing"
+        "path": "./plugins/ottho-marketing"
       },
       "policy": {
         "installation": "AVAILABLE",

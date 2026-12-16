@@ -1,6 +1,6 @@
 # Ottho Marketing : documentation du projet
 
-État au 2026-12-16. Version 2.0.0.
+État au 2026-12-16. Version 2.0.1 (plugin renommé `ottho-marketing`, ADR 0004).
 
 ## Objectif
 
@@ -11,8 +11,8 @@ Donner aux élèves de la formation Mastery d'Ottho Academy un plugin marketing 
 | Élément | Choix | Version |
 |---|---|---|
 | Format des skills | Agent Skills (`SKILL.md` + frontmatter `name`, `description`) | lu par Claude Code et Codex |
-| Plugin Claude | `.claude-plugin/marketplace.json` + `plugins/marketing/.claude-plugin/plugin.json` | validé par `claude plugin validate` (Claude Code 2.1.295) |
-| Plugin Codex | `.agents/plugins/marketplace.json` + `plugins/marketing/.codex-plugin/plugin.json` | installé par `codex plugin add` (codex-cli 0.172.0) |
+| Plugin Claude | `.claude-plugin/marketplace.json` + `plugins/ottho-marketing/.claude-plugin/plugin.json` | validé par `claude plugin validate` (Claude Code 2.1.295) |
+| Plugin Codex | `.agents/plugins/marketplace.json` + `plugins/ottho-marketing/.codex-plugin/plugin.json` | installé par `codex plugin add` (codex-cli 0.172.0) |
 | Recette | `tests/check.mjs`, sans dépendance | Node 26.13.1 |
 | Services | Buffer (MCP officiel), Brevo (MCP officiel), Treg (MCP), blog au choix | vérifiés le 2026-12-16 |
 
@@ -21,7 +21,7 @@ Donner aux élèves de la formation Mastery d'Ottho Academy un plugin marketing 
 ```text
 .claude-plugin/marketplace.json          marketplace Claude (ottho-marketing)
 .agents/plugins/marketplace.json         marketplace Codex (ottho-marketing)
-plugins/marketing/
+plugins/ottho-marketing/
   .claude-plugin/plugin.json             manifeste Claude
   .codex-plugin/plugin.json              manifeste Codex ("skills": "./skills/")
   references/                            règles communes, état, connexions, Buffer, images, panel d'exemple
@@ -36,7 +36,7 @@ docs/                                    cette documentation
 
 | Choix | Raison | Alternatives écartées |
 |---|---|---|
-| Version 2.0.0 du plugin existant, mêmes noms de commandes | le module « Claude + Marketing » et ses exercices citent `/marketing:panel`, `/marketing:buffer`, `/marketing:diffuser` | correctif minimal 1.2 (manques du cours non comblés) ; nouveau plugin (casse le cours) |
+| Version 2.0 du plugin existant, renommé `ottho-marketing` | reprend la 1.1.0 ; le nom `marketing` entrait en conflit avec le plugin « marketing » d'Anthropic (ADR 0004) | correctif minimal 1.2 (manques du cours non comblés) ; nouveau plugin (casse le cours) |
 | Dépôt `Atlancius/ottho-marketing` | le compte de Jeff n'a que la lecture sur `ottho-nocode` ; décision de Jeff | PR depuis un fork ; demande d'accès en écriture |
 | Tout en skills, aucune commande Claude seule | seul format lu à l'identique par Claude Code (`/marketing:<skill>`) et Codex (`$<skill>`) ; recette éprouvée sur Ottho Brain | `commands/*.md` (Claude seul) |
 | Buffer garde la programmation en brouillon | gratuit, brouillons natifs, enseigné par trois leçons ; Treg publie en direct | Treg partout ; Treg + Postiz |
@@ -58,7 +58,7 @@ docs/                                    cette documentation
 ```bash
 node tests/check.mjs
 claude plugin validate .
-claude plugin validate ./plugins/marketing
+claude plugin validate ./plugins/ottho-marketing
 ```
 
 Installation sans toucher aux vrais dossiers : voir `essais/RECETTES.md`.
