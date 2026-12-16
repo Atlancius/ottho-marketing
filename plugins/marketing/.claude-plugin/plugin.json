@@ -1,0 +1,13 @@
+{
+  "name": "marketing",
+  "version": "2.0.0",
+  "description": "Ta machine marketing de A à Z, pour le module « Claude + Marketing » de la formation Mastery : positionnement, panel de clients qui te relit, voix, calendrier, articles programmés, diffusion d'un article en posts avec images (outil au choix), emails Brevo, routine hebdomadaire et bilan chiffré. Rien ne part en ligne sans toi : tout est écrit en brouillon.",
+  "author": {
+    "name": "Ottho Academy",
+    "url": "https://academy.ottho.co"
+  },
+  "homepage": "https://academy.ottho.co",
+  "repository": "https://github.com/Atlancius/ottho-marketing",
+  "license": "MIT",
+  "keywords": ["marketing", "personas", "panel", "positionnement", "buffer", "brevo", "treg", "blog", "routines", "codex", "claude-code", "french"]
+}

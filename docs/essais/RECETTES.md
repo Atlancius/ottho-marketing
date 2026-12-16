@@ -1,0 +1,21 @@
+# Recettes
+
+## Tester l'installation sans toucher aux vrais dossiers
+
+1. Créer deux dossiers temporaires neufs (ne pas réutiliser un ancien : pas de suppression récursive).
+2. Codex : `CODEX_HOME=<temp1> codex plugin marketplace add "<dépôt ou Atlancius/ottho-marketing>"`, puis `CODEX_HOME=<temp1> codex plugin add marketing@ottho-marketing`, puis `codex plugin list` : statut « installed, enabled », version 2.0.0.
+3. Claude : `CLAUDE_CONFIG_DIR=<temp2> claude plugin marketplace add <source>`, puis `claude plugin install marketing@ottho-marketing`, puis `claude plugin details marketing@ottho-marketing` : 13 skills.
+
+## Vérifier un serveur MCP avant de bâtir dessus
+
+`curl -X POST <url> -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' --data '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'` (suivre les redirections). Un serveur protégé demande une connexion : passer alors par le client MCP.
+
+## Créer un post Buffer en brouillon qui passe
+
+1. `upload_asset` avec l'adresse publique de l'image, attendre `ready`.
+2. `create_post` avec `assets: [{ image: { id, metadata: { altText } } }]`, `mode: "customScheduled"`, `dueAt` futur avec décalage, `schedulingType: "automatic"`, `saveToDraft: true`, et le `metadata` du réseau.
+3. Relire la réponse : statut brouillon.
+
+## Garder un dépôt public sans adresse personnelle
+
+Avant le premier commit : `git config user.email 193159503+Atlancius@users.noreply.github.com` dans le dépôt (leçon E007 d'Ottho Brain).

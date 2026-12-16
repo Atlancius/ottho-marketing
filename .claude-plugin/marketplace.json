@@ -1,0 +1,19 @@
+{
+  "name": "ottho-marketing",
+  "owner": {
+    "name": "Ottho Academy",
+    "url": "https://academy.ottho.co"
+  },
+  "metadata": {
+    "description": "Marketplace du plugin Ottho Marketing, compagnon du module « Claude + Marketing » de la formation Mastery, pour Claude Code et Codex.",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "marketing",
+      "source": "./plugins/marketing",
+      "description": "Ta machine marketing de A à Z : positionnement, panel de clients qui te relit, voix, calendrier, articles programmés, diffusion d'un article en posts avec images, emails, routine hebdomadaire et bilan chiffré. Rien ne part en ligne sans toi : tout est écrit en brouillon.",
+      "version": "2.0.0"
+    }
+  ]
+}
