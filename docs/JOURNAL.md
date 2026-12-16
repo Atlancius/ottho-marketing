@@ -35,3 +35,4 @@ Append-only.
 - Décision de Jeff (« Non c'est bon publie ! ») : publication sur ce seul test.
 - Fiche `plugin-ottho-marketing` publiée, vérifiée côté élève : étagère « Formation IA Mastery », installation `ottho-marketing@ottho-marketing`.
 - Reste : test Instagram avec image après reconnexion Buffer, suppression du brouillon LinkedIn de test et de la campagne Brevo 35, exercices du module à corriger dans l'admin.
+- Brouillon LinkedIn de test supprimé de Buffer avec l'accord de Jeff (relu juste avant : `draft`, jamais envoyé ; relecture après suppression : 404).
