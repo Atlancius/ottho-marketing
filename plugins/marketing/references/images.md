@@ -17,7 +17,7 @@ Aucun outil n'est imposé. Le choix se fait une fois (dans `start`, ou au premie
 | Choix | Ce que fait le skill |
 |---|---|
 | `article` | Lire l'image à la une de l'article (champ image du blog, ou balise `og:image` de la page publique). L'envoyer à Buffer par son adresse. Une seule image pour tous les posts : varier l'angle par le texte. |
-| `treg` | Chercher dans le catalogue Treg un modèle de génération d'image à partir d'un texte. Annoncer le prix par image et le total, attendre l'accord, puis générer. Récupérer l'adresse du fichier produit. |
+| `treg` | Chercher dans le catalogue Treg un modèle de génération d'image à partir d'un texte. Annoncer le prix par image et le total, attendre l'accord, puis générer (la génération est asynchrone : suivre l'état de la tâche jusqu'à « succeeded »). L'adresse rendue est **signée et expire en 24 heures** : télécharger le fichier tout de suite dans le terminal (`curl -L -o images/<nom>.jpg "<adresse>"`), sans l'écrire dans un fichier du projet, puis l'envoyer à Buffer comme fichier local. |
 | `fal`, `higgsfield`, `magnific`, `flora`, `autre` | Utiliser l'outil de génération branché à l'IA de l'élève. S'il n'apparaît pas dans les outils disponibles, le dire et proposer `article` pour cette fois. Annoncer le coût s'il est payant. |
 | `chatgpt` | Écrire un prompt par post, l'afficher, attendre que l'élève donne le fichier ou son chemin, puis l'envoyer à Buffer comme fichier local. |
 | `aucune` | Pas d'image. Retirer Instagram et TikTok de la diffusion et le dire. |

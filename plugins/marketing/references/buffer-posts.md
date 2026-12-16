@@ -12,6 +12,7 @@ Buffer n'accepte plus une adresse d'image dans le post. Chaque image s'envoie d'
   - Windows PowerShell : `Invoke-RestMethod -Method Put -InFile "<chemin>" -Uri "<adresse>"`
 - Statut `processing` : vérifier avec `list_assets` jusqu'à `ready` avant de rattacher. `failed` : renvoyer.
 - Une adresse signée ou qui expire, une page d'aperçu, un lien de partage : refusés. Télécharger le fichier et passer par `file`.
+- Refus « needs additional permissions » (droit `assets`) : la connexion à Buffer est ancienne. Faire reconnecter l'élève (`/mcp` dans Claude, `codex mcp login buffer` dans Codex) en acceptant tous les droits, puis recommencer.
 
 ## 2. Les champs du post
 

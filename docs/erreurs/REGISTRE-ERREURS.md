@@ -39,3 +39,29 @@ Append-only. Symptôme, cause, correctif, preuve, prévention.
 - **Correctif** : caractères construits par `String.fromCharCode` dans `tests/check.mjs`.
 - **Preuve** : 275 contrôles réussis, 0 en échec.
 - **Prévention** : dans un fichier qui doit rester sans caractère interdit, construire ces caractères par code.
+
+## E006 : droit `assets` manquant sur une ancienne connexion Buffer (2026-12-16)
+
+- **Symptôme** : `upload_asset` répond « needs additional permissions », la reconnexion automatique ne suffit pas.
+- **Cause** : connexion OAuth antérieure à l'ajout de l'envoi de média par Buffer.
+- **Correctif** : reconnexion par l'utilisateur (`/mcp` ou `codex mcp login buffer`) en acceptant tous les droits ; ligne ajoutée au dépannage de `buffer` et à `buffer-posts.md`.
+- **Preuve** : essai 12, en attente de la reconnexion de Jeff.
+
+## E007 : étiquette refusée par Brevo Free (2026-12-16)
+
+- **Symptôme** : création de campagne refusée, erreur 405 « not allowed to avail tag option ».
+- **Correctif** : le skill `email` ne passe plus d'étiquette.
+- **Preuve** : essai 10, campagne 35 créée en brouillon sans étiquette.
+
+## E008 : adresse d'image Treg signée et temporaire (2026-12-16)
+
+- **Symptôme** : l'adresse de l'image générée expire en 24 heures ; chez Jeff, le mod `secret-redactor` masque sa signature, ce qui la rend inutilisable par l'agent.
+- **Correctif** : `images.md` impose de télécharger le fichier aussitôt dans le terminal puis de l'envoyer à Buffer comme fichier local.
+- **Prévention** : ne jamais passer une adresse signée à un service qui télécharge plus tard.
+
+## E009 : conflit de nom avec le plugin « marketing » d'Anthropic (2026-12-16, ouvert)
+
+- **Symptôme** : avec le plugin Cowork « marketing » d'Anthropic actif (synchronisé depuis claude.ai), les skills d'Ottho Marketing n'apparaissent pas dans Claude Code.
+- **Cause** : deux plugins portent le nom `marketing` ; un seul est retenu.
+- **Contournement** : désactiver le plugin Anthropic « marketing » dans Claude.
+- **Décision à prendre (Jeff)** : renommer le plugin (par exemple `ottho-marketing`, commandes `/ottho-marketing:<skill>`) ou garder `marketing` et documenter le contournement.

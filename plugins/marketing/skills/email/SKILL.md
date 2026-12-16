@@ -50,7 +50,7 @@ Selon `outils.email` dans `.marketing/etat.json` (sinon, demander) :
 3. Lire les expéditeurs : n'utiliser qu'un expéditeur actif et vérifié. Aucun : expliquer comment en ajouter un dans Brevo (Expéditeurs et IP) et s'arrêter.
 4. Lire les listes et faire choisir la liste destinataire (identifiant issu de la liste, jamais deviné).
 5. Mettre le corps en HTML simple (paragraphes, un lien ou un bouton, pas de mise en page compliquée). Le pied de page de Brevo ajoute l'adresse de l'expéditeur et le lien de désinscription : ne pas les retirer.
-6. Créer la campagne avec : nom (`<date> <sujet>`), expéditeur, objet, préambule, contenu HTML, liste. **Ne jamais passer de date d'envoi** ni l'option d'envoi au meilleur moment : la campagne reste en brouillon.
+6. Créer la campagne avec : nom (`<date> <sujet>`), expéditeur (par son identifiant), objet, préambule, contenu HTML, liste. **Ne jamais passer de date d'envoi** ni l'option d'envoi au meilleur moment : la campagne reste en brouillon. Ne pas passer d'étiquette (`tag`) : l'offre gratuite de Brevo la refuse (erreur 405).
 7. Relire la campagne créée : statut brouillon. Donner son nom à l'élève.
 
 > « Ta campagne "<nom>" t'attend en brouillon dans Brevo, rubrique Campagnes. Envoie-toi un test depuis Brevo, relis sur ton téléphone, puis programme-la toi-même. »

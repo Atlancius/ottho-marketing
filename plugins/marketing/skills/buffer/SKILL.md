@@ -75,6 +75,7 @@ Ces identifiants ne sont pas des secrets. La connexion (OAuth ou clé) reste dan
 | Message ou symptôme | Que faire |
 |---|---|
 | authentification échouée | `/mcp` (Claude) ou `codex mcp login buffer` (Codex), se reconnecter |
+| « needs additional permissions » ou droit `assets` manquant | la connexion date d'avant une mise à jour de Buffer : relancer `/mcp` (Claude) ou `codex mcp login buffer` (Codex), se reconnecter et accepter tous les droits demandés |
 | serveur buffer introuvable | revoir la commande d'ajout, relancer le client |
 | canal non autorisé | l'accès n'a pas été accepté côté réseau : reprendre l'étape 1 |
 | trop de posts programmés | limite de file du plan : attendre une publication ou espacer les dates |

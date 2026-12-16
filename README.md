@@ -37,6 +37,10 @@ claude plugin marketplace remove ottho-marketing
 
 Puis installe comme ci-dessus. Tes fichiers (`blog.json`, `buffer.json`, ton panel) restent valables.
 
+### Les skills n'apparaissent pas dans Claude
+
+Si le plugin « marketing » d'Anthropic (catalogue Cowork) est actif chez toi, il porte le même nom et masque celui-ci. Désactive-le dans Claude (Personnaliser, Plugins), puis relance Claude Code.
+
 ### Mettre à jour
 
 - Claude Code : `claude plugin marketplace update ottho-marketing` puis `claude plugin update marketing@ottho-marketing`.
