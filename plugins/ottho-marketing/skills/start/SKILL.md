@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Lance ou reprend la machine marketing complète, étape par étape : positionnement, panel, voix, calendrier, blog, Buffer, diffusion, email, routine, bilan. Pose les choix de départ (outil d'image, email, statistiques) et retient où l'élève s'est arrêté. Déclencheurs : lance ma machine marketing, on continue mon marketing, par où je commence, /ottho-marketing:start, $start."
+description: "Lance ou reprend la machine marketing complète, étape par étape : positionnement, panel, voix, calendrier, blog, Buffer, diffusion, email, routine, bilan. Pose les choix de départ (outil d'image, email, statistiques) et retient où l'élève s'est arrêté. Déclencheurs : lance ma machine marketing, on continue mon marketing, par où je commence, /ottho-marketing:start, $ottho-marketing:start."
 ---
 
 # Ma machine marketing : démarrer ou reprendre
@@ -43,7 +43,7 @@ Créer `.marketing/` et écrire `.marketing/etat.json` avec les réponses, toute
 
 Pour lancer une étape : lire `${CLAUDE_SKILL_DIR}/../<skill>/SKILL.md` et le suivre. À la fin de chaque étape, mettre à jour `.marketing/etat.json` (`fait` ou `saute`), puis proposer la suivante :
 
-> « Étape <n> terminée. On enchaîne avec <suivante> (<durée>), ou on s'arrête là ? Tu pourras reprendre plus tard avec /ottho-marketing:start (Claude) ou $start (Codex). »
+> « Étape <n> terminée. On enchaîne avec <suivante> (<durée>), ou on s'arrête là ? Tu pourras reprendre plus tard avec /ottho-marketing:start (Claude) ou $ottho-marketing:start (Codex). »
 
 Ne jamais enchaîner deux étapes sans l'accord de l'élève. Une étape peut être sautée si l'élève l'a déjà faite autrement : la marquer `saute`.
 

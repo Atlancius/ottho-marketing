@@ -1,6 +1,6 @@
 ---
 name: positionnement
-description: "Trouve le positionnement en une phrase (« Je suis X pour Y qui veulent Z, sans W ») par allers-retours, le teste contre quatre critères et le fait noter par le panel. Déclencheurs : mon positionnement, pourquoi moi plutôt qu'un autre, phrase de positionnement, /ottho-marketing:positionnement, $positionnement."
+description: "Trouve le positionnement en une phrase (« Je suis X pour Y qui veulent Z, sans W ») par allers-retours, le teste contre quatre critères et le fait noter par le panel. Déclencheurs : mon positionnement, pourquoi moi plutôt qu'un autre, phrase de positionnement, /ottho-marketing:positionnement, $ottho-marketing:positionnement."
 ---
 
 # Positionnement : pourquoi toi plutôt qu'un autre

@@ -1,6 +1,6 @@
 ---
 name: panel
-description: "Construit le panel d'audit personnel de l'élève : interroge sur ses trois vrais clients, une question à la fois, fixe les pondérations, écrit son skill de panel et le teste tout de suite. Déclencheurs : construire mon panel, mes personas, adapter le panel à mes clients, /ottho-marketing:panel, $panel."
+description: "Construit le panel d'audit personnel de l'élève : interroge sur ses trois vrais clients, une question à la fois, fixe les pondérations, écrit son skill de panel et le teste tout de suite. Déclencheurs : construire mon panel, mes personas, adapter le panel à mes clients, /ottho-marketing:panel, $ottho-marketing:panel."
 ---
 
 # Construire TON panel d'audit

@@ -1,6 +1,6 @@
 ---
 name: blog
-description: "Branche le blog de l'élève pour que l'IA sache lire le dernier article publié et écrire des brouillons : Ghost, WordPress, CMS headless, Notion ou fichiers locaux. Teste la lecture et écrit blog.json, sans aucune clé dedans. Déclencheurs : brancher mon blog, blog.json, lire mes articles, /ottho-marketing:blog, $blog."
+description: "Branche le blog de l'élève pour que l'IA sache lire le dernier article publié et écrire des brouillons : Ghost, WordPress, CMS headless, Notion ou fichiers locaux. Teste la lecture et écrit blog.json, sans aucune clé dedans. Déclencheurs : brancher mon blog, blog.json, lire mes articles, /ottho-marketing:blog, $ottho-marketing:blog."
 ---
 
 # Brancher le blog
@@ -56,4 +56,4 @@ Lire le dernier article publié et afficher : titre, date, adresse publique, ima
 
 Passer `etapes.blog` à `fait` dans `.marketing/etat.json` et noter `outils.blog`.
 
-> « Ton blog est branché en mode <mode>. Dernier article lu : <titre>. Suite : brancher Buffer (/ottho-marketing:buffer ou $buffer). »
+> « Ton blog est branché en mode <mode>. Dernier article lu : <titre>. Suite : brancher Buffer (/ottho-marketing:buffer ou $ottho-marketing:buffer). »

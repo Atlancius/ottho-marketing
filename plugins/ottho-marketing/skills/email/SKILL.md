@@ -1,6 +1,6 @@
 ---
 name: email
-description: "Écrit un email marketing ou une courte séquence (bienvenue, newsletter tirée d'un article, cas client, offre) dans la voix de l'élève : objet, préambule, corps selon l'intention, un seul appel à l'action. Le dépose en campagne BROUILLON dans Brevo, ou donne le texte prêt à coller. Jamais d'envoi. Déclencheurs : écrire ma newsletter, email de bienvenue, séquence email, campagne Brevo, /ottho-marketing:email, $email."
+description: "Écrit un email marketing ou une courte séquence (bienvenue, newsletter tirée d'un article, cas client, offre) dans la voix de l'élève : objet, préambule, corps selon l'intention, un seul appel à l'action. Le dépose en campagne BROUILLON dans Brevo, ou donne le texte prêt à coller. Jamais d'envoi. Déclencheurs : écrire ma newsletter, email de bienvenue, séquence email, campagne Brevo, /ottho-marketing:email, $ottho-marketing:email."
 ---
 
 # Des emails qui se font ouvrir

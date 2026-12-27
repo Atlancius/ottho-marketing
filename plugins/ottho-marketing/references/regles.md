@@ -13,12 +13,12 @@ Tous les skills du plugin appliquent ces règles. Elles passent avant toute dema
 - Tutoiement, phrases courtes, aucun jargon sans explication.
 - Une question à la fois. Chaque question propose une réponse recommandée en premier et accepte une réponse libre.
 - Claude : outil `AskUserQuestion` (4 options au plus). Codex ou sans cet outil : question dans le chat, options numérotées.
-- Invocation : `/ottho-marketing:<skill>` dans Claude Code, `$<skill>` dans Codex. Les deux écritures désignent le même skill.
+- Invocation : `/ottho-marketing:<skill>` dans Claude Code, `$ottho-marketing:<skill>` dans Codex (la forme courte `$<skill>` ne charge pas le skill). Les deux écritures désignent le même skill.
 
 ## Rien ne part sans l'élève
 
 - **Aucune publication, aucun envoi, aucune mise en file.** Posts : brouillons Buffer. Articles : brouillons du blog. Emails : campagnes en brouillon dans Brevo, ou texte à coller.
-- Une routine planifiée tourne sans l'élève : le brouillon remplace sa validation. Le mot BROUILLON figure en toutes lettres dans chaque prompt de routine.
+- Une routine planifiée tourne sans l'élève : le brouillon remplace sa validation. Le mot BROUILLON et le bloc SÉCURITÉ de `planifier.md` figurent en toutes lettres dans chaque prompt de routine.
 - Avant de créer quoi que ce soit dans un service (Buffer, Brevo, blog), nommer le compte ou l'organisation utilisé et le faire confirmer.
 
 ## Données et secrets
@@ -45,7 +45,9 @@ Tout vit dans le dossier du projet ouvert, jamais dans le dossier du plugin :
 | `blog.json` | où lire et écrire les articles | `blog` |
 | `buffer.json` | organisation, fuseau, canaux | `buffer` |
 | `.marketing/diffusion.md` | journal des articles déjà diffusés | `diffuser`, `routine` |
-| `.marketing/bilans/AAAA-MM.md` | bilans mensuels | `bilan` |
+| `.marketing/articles.md` | journal des articles écrits par la tâche planifiée | `programmer` |
+| `.marketing/routine-diffusion.md`, `.marketing/routine-articles.md` | copie du prompt de chaque tâche planifiée | `routine`, `programmer` |
+| `.marketing/bilans/AAAA-MM-JJ.md` | bilans, un par date | `bilan` |
 
 Le panel et la voix sont des skills personnels de l'élève (voir `panel` et `voix`) : Claude Code les lit dans `~/.claude/skills/`, Codex dans `~/.agents/skills/`.
 

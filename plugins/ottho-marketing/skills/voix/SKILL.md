@@ -1,6 +1,6 @@
 ---
 name: voix
-description: "Écrit le skill de voix de l'élève (ma-voix) : comment il écrit, ce qu'il ne dit jamais, trois exemples validés et trois refusés tirés de ses vrais contenus, puis le teste par un post qui le viole et un post qui le respecte. Déclencheurs : mon ton, ma voix, ma-voix, écrire comme moi, /ottho-marketing:voix, $voix."
+description: "Écrit le skill de voix de l'élève (ma-voix) : comment il écrit, ce qu'il ne dit jamais, trois exemples validés et trois refusés tirés de ses vrais contenus, puis le teste par un post qui le viole et un post qui le respecte. Déclencheurs : mon ton, ma voix, ma-voix, écrire comme moi, /ottho-marketing:voix, $ottho-marketing:voix."
 ---
 
 # Ta voix dans un skill

@@ -45,28 +45,27 @@ Append-only. Symptôme, cause, correctif, preuve, prévention.
 - **Symptôme** : `upload_asset` répond « needs additional permissions », la reconnexion automatique ne suffit pas.
 - **Cause** : connexion OAuth antérieure à l'ajout de l'envoi de média par Buffer.
 - **Correctif** : reconnexion par l'utilisateur (`/mcp` ou `codex mcp login buffer`) en acceptant tous les droits ; ligne ajoutée au dépannage de `buffer` et à `buffer-posts.md`.
-- **Preuve** : essai 12, en attente de la reconnexion de Jeff.
+- **Preuve** : essai 12, en attente d'une reconnexion.
 
 ## E007 : étiquette refusée par Brevo Free (2026-12-16)
 
 - **Symptôme** : création de campagne refusée, erreur 405 « not allowed to avail tag option ».
 - **Correctif** : le skill `email` ne passe plus d'étiquette.
-- **Preuve** : essai 10, campagne 35 créée en brouillon sans étiquette.
+- **Preuve** : essai 10, campagne créée en brouillon sans étiquette.
 
 ## E008 : adresse d'image Treg signée et temporaire (2026-12-16)
 
-- **Symptôme** : l'adresse de l'image générée expire en 24 heures ; chez Jeff, le mod `secret-redactor` masque sa signature, ce qui la rend inutilisable par l'agent.
+- **Symptôme** : l'adresse de l'image générée expire en 24 heures.
 - **Correctif** : `images.md` impose de télécharger le fichier aussitôt dans le terminal puis de l'envoyer à Buffer comme fichier local.
 - **Prévention** : ne jamais passer une adresse signée à un service qui télécharge plus tard.
 
 ## E009 : conflit de nom avec le plugin « marketing » d'Anthropic (2026-12-16, résolu)
 
-- **Symptôme** : avec le plugin Cowork « marketing » d'Anthropic actif (synchronisé depuis claude.ai), les skills d'Ottho Marketing n'apparaissent pas dans Claude Code.
+- **Symptôme** : avec le plugin « marketing » d'Anthropic actif (synchronisé depuis claude.ai), les skills d'Ottho Marketing n'apparaissent pas dans Claude Code.
 - **Cause** : deux plugins portent le nom `marketing` ; un seul est retenu.
 - **Contournement** : désactiver le plugin Anthropic « marketing » dans Claude.
-- **Décision à prendre (Jeff)** : renommer le plugin (par exemple `ottho-marketing`, commandes `/ottho-marketing:<skill>`) ou garder `marketing` et documenter le contournement.
-- **Correctif** : plugin renommé `ottho-marketing` (ADR 0004, décision de Jeff).
-- **Preuve** : essai 13 (Claude Code sans interface dans l'environnement de Jeff, plugin Anthropic actif).
+- **Correctif** : plugin renommé `ottho-marketing` (ADR 0004).
+- **Preuve** : essai 13 (Claude Code sans interface, plugin Anthropic actif).
 
 ## E010 : fins de ligne Windows écrites par Python (2026-12-16)
 
@@ -76,3 +75,30 @@ Append-only. Symptôme, cause, correctif, preuve, prévention.
 - **Preuve** : 325 contrôles réussis, 0 en échec.
 - **Prévention** : sous Windows, écrire en octets ou passer `newline="\n"`.
 
+## E011 : tâche planifiée qui dépend de fichiers absents (2026-12-27)
+
+- **Symptôme** : dans le cloud, la tâche créée par `routine` ou `programmer` ne trouve ni `ma-voix`, ni `.marketing/diffusion.md`. Elle s'arrête, ou diffuse deux fois le même article.
+- **Cause** : une tâche dans le cloud part d'une copie neuve du dépôt GitHub. Les skills personnels, les serveurs ajoutés par `claude mcp add` et les fichiers du passage précédent n'y sont pas.
+- **Correctif** : prompts autonomes, anti-doublon par le service, choix ordinateur ou cloud (`references/planifier.md`, ADR 0005).
+- **Preuve** : documentation officielle citée dans `planifier.md` ; la recette refuse un prompt qui demande de lire un skill et exige le bloc SÉCURITÉ. Essai réel en tâche planifiée à faire.
+- **Prévention** : écrire chaque prompt planifié comme si le dossier de l'élève n'existait pas.
+
+## E012 : `$start` ne charge pas le skill dans Codex (2026-12-27)
+
+- **Symptôme** : `$start` ou `$email` dans Codex n'injecte aucun skill ; le modèle devine d'après la description, ou répond sans.
+- **Cause** : Codex enregistre un skill de plugin sous son nom complet, `ottho-marketing:start`.
+- **Correctif** : `$ottho-marketing:<skill>` partout.
+- **Preuve** : essai 16 ; la recette refuse la forme courte.
+
+## E013 : clé Brevo dans une commande (2026-12-27)
+
+- **Symptôme** : la clé MCP était tapée dans `--header "Authorization: Bearer <clé>"` : elle restait dans l'historique du terminal et en clair dans la configuration.
+- **Correctif** : connexion dans le navigateur d'abord, sinon variable `BREVO_MCP_KEY` et `${BREVO_MCP_KEY}` entre guillemets simples.
+- **Preuve** : essai 17 ; la recette refuse une clé en argument. Le serveur Brevo annonce la connexion OAuth (métadonnées publiques lues le 2026-12-27) ; connexion réelle non testée.
+
+## E014 : `curl -L -o` refusé par PowerShell 5.1 (2026-12-27)
+
+- **Symptôme** : le téléchargement de l'image échoue dans Windows PowerShell.
+- **Cause** : `curl` y est un alias de `Invoke-WebRequest`, qui ne connaît pas ces options.
+- **Correctif** : `curl.exe` sous Windows.
+- **Preuve** : la recette refuse `curl -L` sans variante Windows.

@@ -19,7 +19,7 @@
 
 ## Supprimer un dossier de test avec une suppression récursive
 
-- **Cause** : refusé par le garde-fou de sécurité de Jeff.
+- **Cause** : une erreur de chemin efface autre chose, sans corbeille.
 - **À la place** : un nouveau dossier temporaire à chaque essai, ou `trash`.
 
 ## Réécrire un fichier par Python sous Windows sans fixer les fins de ligne
@@ -28,3 +28,8 @@
 - **Signe d'alerte** : Git annonce « CRLF will be replaced by LF », les regex `\n` échouent.
 - **À la place** : `write_bytes`, ou `open(chemin, "w", newline="\n")`.
 
+## Faire lire un skill personnel ou un journal local à une tâche dans le cloud
+
+- **Cause** : la tâche part d'une copie neuve du dépôt. `~/.claude/skills/` et les fichiers écrits au passage précédent n'y sont pas.
+- **Signe d'alerte** : posts sans la voix de l'élève, ou le même article diffusé chaque semaine.
+- **À la place** : tout recopier dans le prompt, chercher les doublons dans le service (`references/planifier.md`).

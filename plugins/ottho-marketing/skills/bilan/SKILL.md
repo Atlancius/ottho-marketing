@@ -1,6 +1,6 @@
 ---
 name: bilan
-description: "Fait le bilan chiffré du marketing sur 2 à 4 semaines : statistiques par post via Treg (ou les totaux Buffer), emails Brevo, ce qui marche, ce qui ne marche pas, trois décisions et l'ajustement du calendrier. Lecture seule. Déclencheurs : bilan de mes posts, qu'est-ce qui marche, mes statistiques, analytics, /ottho-marketing:bilan, $bilan."
+description: "Fait le bilan chiffré du marketing sur 2 à 4 semaines : statistiques par post via Treg (ou les totaux Buffer), emails Brevo, ce qui marche, ce qui ne marche pas, trois décisions et l'ajustement du calendrier. Lecture seule. Déclencheurs : bilan de mes posts, qu'est-ce qui marche, mes statistiques, analytics, /ottho-marketing:bilan, $ottho-marketing:bilan."
 ---
 
 # Le bilan : ce qui marche, on en fait plus
@@ -51,4 +51,6 @@ Faire valider, puis proposer d'appliquer les décisions validées à `calendrier
 
 Écrire `.marketing/bilans/AAAA-MM-JJ.md` : période, sources, tableau, enseignements, décisions validées. Passer `etapes.bilan` à `fait`.
 
-> « Prochain bilan dans deux semaines. Pour l'automatiser, une routine peut lancer ce bilan chaque premier lundi du mois et l'écrire dans .marketing/bilans/, en lecture seule. »
+> « Prochain bilan dans deux semaines. Pour l'automatiser, une tâche planifiée peut lancer ce bilan chaque premier lundi du mois. »
+
+Si l'élève le veut : suivre `${CLAUDE_SKILL_DIR}/../../references/planifier.md` (tâche sur l'ordinateur, car le bilan s'écrit dans `.marketing/bilans/`). Le prompt reprend les étapes 1 à 3 avec les vraies valeurs, s'arrête avant les décisions, interdit toute création ou modification dans les services et contient le bloc SÉCURITÉ.

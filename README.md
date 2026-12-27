@@ -26,7 +26,7 @@ codex plugin marketplace add Atlancius/ottho-marketing
 codex plugin add ottho-marketing@ottho-marketing
 ```
 
-Puis, dans Codex : `$start` (ou « lance ma machine marketing »).
+Puis, dans Codex : `$ottho-marketing:start` (ou « lance ma machine marketing »).
 
 ### Tu avais l'ancienne version (1.1.0, dépôt ottho-nocode)
 
@@ -48,19 +48,28 @@ Puis installe comme ci-dessus. Tes fichiers (`blog.json`, `buffer.json`, ton pan
 
 | Claude Code | Codex | Ce que ça fait |
 |---|---|---|
-| `/ottho-marketing:start` | `$start` | Lance ou reprend le parcours, pose les choix de départ, retient où tu en es |
-| `/ottho-marketing:positionnement` | `$positionnement` | Ta phrase « Je suis X pour Y qui veulent Z, sans W », testée et notée |
-| `/ottho-marketing:panel` | `$panel` | Construit **ton** panel de 3 clients types, dans un skill à toi |
-| `/ottho-marketing:panel-audit` | `$panel-audit` | Le panel note un contenu : réaction, note sur 10, verdict, score pondéré |
-| `/ottho-marketing:voix` | `$voix` | Ton skill `ma-voix`, avec exemples validés et refusés |
-| `/ottho-marketing:calendrier` | `$calendrier` | 4 semaines de contenu, 3 canaux au plus, 70/20/10 |
-| `/ottho-marketing:blog` | `$blog` | Branche ton blog (Ghost, WordPress, headless, Notion, fichiers) |
-| `/ottho-marketing:programmer` | `$programmer` | Un article par semaine, en brouillon, tout seul |
-| `/ottho-marketing:buffer` | `$buffer` | Branche Buffer, vérifie réseaux et places en file |
-| `/ottho-marketing:diffuser` | `$diffuser` | Un article devient 3 à 5 posts avec leurs images, en brouillon |
-| `/ottho-marketing:email` | `$email` | Newsletter, bienvenue, cas client ou offre, en brouillon dans Brevo |
-| `/ottho-marketing:routine` | `$routine` | La diffusion de chaque semaine, sans toi, en brouillon |
-| `/ottho-marketing:bilan` | `$bilan` | Ce qui marche, ce qu'on change, et le calendrier ajusté |
+| `/ottho-marketing:start` | `$ottho-marketing:start` | Lance ou reprend le parcours, pose les choix de départ, retient où tu en es |
+| `/ottho-marketing:positionnement` | `$ottho-marketing:positionnement` | Ta phrase « Je suis X pour Y qui veulent Z, sans W », testée et notée |
+| `/ottho-marketing:panel` | `$ottho-marketing:panel` | Construit **ton** panel de 3 clients types, dans un skill à toi |
+| `/ottho-marketing:panel-audit` | `$ottho-marketing:panel-audit` | Le panel note un contenu : réaction, note sur 10, verdict, score pondéré |
+| `/ottho-marketing:voix` | `$ottho-marketing:voix` | Ton skill `ma-voix`, avec exemples validés et refusés |
+| `/ottho-marketing:calendrier` | `$ottho-marketing:calendrier` | 4 semaines de contenu, 3 canaux au plus, 70/20/10 |
+| `/ottho-marketing:blog` | `$ottho-marketing:blog` | Branche ton blog (Ghost, WordPress, headless, Notion, fichiers) |
+| `/ottho-marketing:programmer` | `$ottho-marketing:programmer` | Un article par semaine, en brouillon, tout seul |
+| `/ottho-marketing:buffer` | `$ottho-marketing:buffer` | Branche Buffer, vérifie réseaux et places en file |
+| `/ottho-marketing:diffuser` | `$ottho-marketing:diffuser` | Un article devient 3 à 5 posts avec leurs images, en brouillon |
+| `/ottho-marketing:email` | `$ottho-marketing:email` | Newsletter, bienvenue, cas client ou offre, en brouillon dans Brevo |
+| `/ottho-marketing:routine` | `$ottho-marketing:routine` | La diffusion de chaque semaine, sans toi, en brouillon |
+| `/ottho-marketing:bilan` | `$ottho-marketing:bilan` | Ce qui marche, ce qu'on change, et le calendrier ajusté |
+
+## Les tâches planifiées (`programmer` et `routine`)
+
+Tu choisis où elles tournent :
+
+- **sur ton ordinateur** (recommandé) : il doit être allumé, avec l'application Claude ou Codex ouverte ;
+- **dans le cloud de Claude** : ordinateur éteint, mais avec les seuls connecteurs de ton compte claude.ai.
+
+Dans les deux cas, le prompt contient tout ce qu'il faut (ta voix, tes canaux, tes sujets) et n'écrit que des brouillons. Détail : [`plugins/ottho-marketing/references/planifier.md`](plugins/ottho-marketing/references/planifier.md).
 
 ## Ce qu'il te faut
 
@@ -82,7 +91,8 @@ Les commandes pour brancher chaque service, sur Claude Code et sur Codex, sont d
 | `.marketing/etat.json` | où tu en es, tes outils choisis |
 | `positionnement.md`, `calendrier.md` | ta phrase, ton plan |
 | `blog.json`, `buffer.json` | où lire et écrire, tes canaux |
-| `.marketing/diffusion.md` | les articles déjà diffusés (évite les doublons) |
+| `.marketing/diffusion.md`, `.marketing/articles.md` | les articles déjà diffusés et déjà écrits (évite les doublons) |
+| `.marketing/routine-diffusion.md`, `.marketing/routine-articles.md` | une copie du prompt de tes tâches planifiées |
 | `.marketing/bilans/` | tes bilans |
 
 Aucun de ces fichiers ne contient de clé : ils disent **où** vivent tes accès, jamais leur valeur. Ton panel et ta voix sont des skills personnels (`~/.claude/skills/` pour Claude Code, `~/.agents/skills/` pour Codex).
@@ -93,4 +103,4 @@ Les skills suivent le format ouvert Agent Skills. Pour un agent qui lit ce forma
 
 ## Licence
 
-MIT, voir [`LICENSE`](LICENSE). Version 2.0.1, qui reprend et corrige la version 1.1.0 publiée sur `ottho-nocode/ottho-marketing` (MIT, Ottho).
+MIT, voir [`LICENSE`](LICENSE). Version 2.1.0, qui reprend et corrige la version 1.1.0 publiée sur `ottho-nocode/ottho-marketing` (MIT, Ottho).

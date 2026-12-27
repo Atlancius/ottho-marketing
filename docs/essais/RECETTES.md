@@ -3,8 +3,8 @@
 ## Tester l'installation sans toucher aux vrais dossiers
 
 1. Créer deux dossiers temporaires neufs (ne pas réutiliser un ancien : pas de suppression récursive).
-2. Codex : `CODEX_HOME=<temp1> codex plugin marketplace add "<dépôt ou Atlancius/ottho-marketing>"`, puis `CODEX_HOME=<temp1> codex plugin add marketing@ottho-marketing`, puis `codex plugin list` : statut « installed, enabled », version 2.0.0.
-3. Claude : `CLAUDE_CONFIG_DIR=<temp2> claude plugin marketplace add <source>`, puis `claude plugin install marketing@ottho-marketing`, puis `claude plugin details marketing@ottho-marketing` : 13 skills.
+2. Codex : `CODEX_HOME=<temp1> codex plugin marketplace add "<dépôt ou Atlancius/ottho-marketing>"`, puis `CODEX_HOME=<temp1> codex plugin add ottho-marketing@ottho-marketing`, puis `codex plugin list` : statut « installed, enabled », version du manifeste.
+3. Claude : `CLAUDE_CONFIG_DIR=<temp2> claude plugin marketplace add <source>`, puis `claude plugin install ottho-marketing@ottho-marketing`, puis `claude plugin details ottho-marketing@ottho-marketing` : 13 skills.
 
 ## Vérifier un serveur MCP avant de bâtir dessus
 
@@ -18,4 +18,11 @@
 
 ## Garder un dépôt public sans adresse personnelle
 
-Avant le premier commit : `git config user.email 193159503+Atlancius@users.noreply.github.com` dans le dépôt (leçon E007 d'Ottho Brain).
+Avant le premier commit, dans le dépôt : `git config user.email` avec l'adresse `noreply` fournie par GitHub (réglages du compte, « Emails »).
+
+## Écrire un prompt de tâche planifiée qui marche partout
+
+1. Recopier dans le prompt la voix, les identifiants et les sujets : rien à « aller lire » dans un fichier personnel.
+2. Y mettre le mot BROUILLON et le bloc SÉCURITÉ de `references/planifier.md`.
+3. Chercher les doublons dans le service (posts Buffer, brouillons du blog), pas seulement dans un journal local.
+4. Lancer deux fois de suite : le second passage ne doit rien créer.

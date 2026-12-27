@@ -1,6 +1,6 @@
 ---
 name: diffuser
-description: "Transforme un article publié en 3 à 5 posts (un angle et un ton par réseau), avec une image par post selon l'outil choisi par l'élève, et les dépose dans Buffer en brouillons datés après validation des textes. Jamais de publication. Déclencheurs : diffuser mon article, un article en 5 posts, décliner mon article sur les réseaux, /ottho-marketing:diffuser, $diffuser."
+description: "Transforme un article publié en 3 à 5 posts (un angle et un ton par réseau), avec une image par post selon l'outil choisi par l'élève, et les dépose dans Buffer en brouillons datés après validation des textes. Jamais de publication. Déclencheurs : diffuser mon article, un article en 5 posts, décliner mon article sur les réseaux, /ottho-marketing:diffuser, $ottho-marketing:diffuser."
 ---
 
 # Un article, cinq posts, cinq images

@@ -1,7 +1,7 @@
 {
   "name": "ottho-marketing",
-  "version": "2.0.1",
-  "description": "Ta machine marketing de A à Z : positionnement, panel de clients, voix, calendrier, articles programmés, diffusion d'un article en posts avec images, emails, routine hebdomadaire et bilan chiffré. Tout est écrit en brouillon, rien ne part sans toi. Démarrer avec $start.",
+  "version": "2.1.0",
+  "description": "Ta machine marketing de A à Z : positionnement, panel de clients, voix, calendrier, articles programmés, diffusion d'un article en posts avec images, emails, routine hebdomadaire et bilan chiffré. Tout est écrit en brouillon, rien ne part sans toi. Démarrer avec $ottho-marketing:start.",
   "author": {
     "name": "Ottho Academy",
     "url": "https://academy.ottho.co"

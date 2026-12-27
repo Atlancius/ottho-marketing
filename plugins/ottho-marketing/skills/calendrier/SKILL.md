@@ -1,6 +1,6 @@
 ---
 name: calendrier
-description: "Construit le calendrier de contenu sur 4 semaines : 3 canaux au plus, un thème par semaine, répartition 70 % faire connaître, 20 % faire réfléchir, 10 % faire acheter, dates clés, tableau jour, canal, thème, titre, persona, appel à l'action. Déclencheurs : mon calendrier éditorial, planifier mes posts du mois, plan de contenu, /ottho-marketing:calendrier, $calendrier."
+description: "Construit le calendrier de contenu sur 4 semaines : 3 canaux au plus, un thème par semaine, répartition 70 % faire connaître, 20 % faire réfléchir, 10 % faire acheter, dates clés, tableau jour, canal, thème, titre, persona, appel à l'action. Déclencheurs : mon calendrier éditorial, planifier mes posts du mois, plan de contenu, /ottho-marketing:calendrier, $ottho-marketing:calendrier."
 ---
 
 # Le calendrier sur quatre semaines

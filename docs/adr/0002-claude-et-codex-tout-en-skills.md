@@ -9,8 +9,8 @@ La 1.1.0 utilisait des commandes `commands/*.md`, lues par Claude Code seul. Jef
 ## Décision
 
 - Toutes les fonctions sont des skills au format Agent Skills, dans `plugins/ottho-marketing/skills/`.
-- Deux manifestes dans le même dossier de plugin (Claude et Codex) et deux marketplaces à la racine, recette déjà éprouvée sur Ottho Brain.
-- Claude Code les expose en `/ottho-marketing:<skill>` (nom du plugin, ADR 0004), Codex en `$<skill>`.
+- Deux manifestes dans le même dossier de plugin (Claude et Codex) et deux marketplaces à la racine.
+- Claude Code les expose en `/ottho-marketing:<skill>` (nom du plugin, ADR 0004), Codex en `$ottho-marketing:<skill>` (forme courte corrigée le 2026-12-27, E012).
 - Les questions passent par `AskUserQuestion` dans Claude, par le chat dans Codex.
 - Testés : Claude Code et Codex. Autres agents (Hermes, OpenClaw, Cursor) : documentés dans le README, non testés.
 

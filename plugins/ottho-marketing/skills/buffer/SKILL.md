@@ -1,6 +1,6 @@
 ---
 name: buffer
-description: "Branche Buffer à l'IA (Claude Code ou Codex) via son serveur MCP officiel, vérifie organisation, fuseau, canaux, file et limites du plan, et écrit buffer.json, en lecture seule. Prérequis de diffuser et routine. Déclencheurs : brancher Buffer, connecter mes réseaux, erreur Buffer, /ottho-marketing:buffer, $buffer."
+description: "Branche Buffer à l'IA (Claude Code ou Codex) via son serveur MCP officiel, vérifie organisation, fuseau, canaux, file et limites du plan, et écrit buffer.json, en lecture seule. Prérequis de diffuser et routine. Déclencheurs : brancher Buffer, connecter mes réseaux, erreur Buffer, /ottho-marketing:buffer, $ottho-marketing:buffer."
 ---
 
 # Brancher Buffer
@@ -86,4 +86,4 @@ Ces identifiants ne sont pas des secrets. La connexion (OAuth ou clé) reste dan
 
 Passer `etapes.buffer` à `fait`.
 
-> « Buffer est branché : <N> réseaux, <M> places libres. Suite : /ottho-marketing:diffuser (ou $diffuser) transforme un article en posts, chacun avec son image. Tout arrive en brouillon. »
+> « Buffer est branché : <N> réseaux, <M> places libres. Suite : /ottho-marketing:diffuser (ou $ottho-marketing:diffuser) transforme un article en posts, chacun avec son image. Tout arrive en brouillon. »
